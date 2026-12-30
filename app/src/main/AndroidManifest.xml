@@ -29,6 +29,12 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".data.download.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
     </application>
 
 </manifest>

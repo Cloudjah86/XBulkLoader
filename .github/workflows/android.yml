@@ -35,6 +35,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Test JS bridge
+        run: node --test tools/scan_bridge.test.mjs
+
       - name: Unit tests and debug APK
         run: |
           chmod +x ./gradlew
