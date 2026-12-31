@@ -166,7 +166,7 @@ class XResponseParserTest {
         createdAt: String? = created,
         extraLegacy: String = "",
     ): String {
-        val createdField = if (created == null) "" else "\"created_at\":\"$created\","
+        val createdField = if (createdAt == null) "" else "\"created_at\":\"$createdAt\","
         return """
             {"entryId":"tweet-$id","content":{"itemContent":{"tweet_results":{"result":{
               "__typename":"Tweet","rest_id":"$id",

@@ -57,13 +57,17 @@ class ChunkAssembler(
 
         var partial = pending[id]
         if (partial == null) {
+            // Only a response's first chunk (part 0) may create a partial.
+            // Late chunks of evicted responses are dropped so they cannot
+            // evict newer, still-active responses.
+            if (part != 0) return null
             if (pending.size >= maxPendingResponses) {
                 pending.remove(pending.keys.first())
             }
             partial = Partial(url, status, totalParts, arrayOfNulls(totalParts))
             pending[id] = partial
         } else if (partial.totalParts != totalParts) {
-            pending.remove(id)
+            // Malformed chunk for a known response: ignore it, keep the partial.
             return null
         }
 

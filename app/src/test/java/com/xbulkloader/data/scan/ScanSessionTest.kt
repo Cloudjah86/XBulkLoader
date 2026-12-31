@@ -74,7 +74,7 @@ class ScanSessionTest {
     @Test
     fun parsesProfileResponse() {
         val session = ScanSession("alice", MediaSelection.BOTH)
-        val body = """{"data":{"user":{"result":{"__typename":"User","rest_id":"42","legacy":{"screen_name":"Alice","name":"Alice A."}}}}"""
+        val body = """{"data":{"user":{"result":{"__typename":"User","rest_id":"42","legacy":{"screen_name":"Alice","name":"Alice A."}}}}}"""
         val update = session.onGraphqlResponse(profileUrl, 200, body)
         assertTrue(update.recognized)
         assertEquals("alice", update.account?.handle?.lowercase())

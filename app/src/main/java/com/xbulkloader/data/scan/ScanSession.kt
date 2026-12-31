@@ -66,9 +66,12 @@ class ScanSession(
     private fun handleUserMedia(body: String): ScanUpdate {
         val parsed = XResponseParser.parseUserMedia(body, targetHandle)
         val newTweets = parsed.tweetIds.filter { seenTweetIds.add(it) }
-        val freshItems = parsed.items.filter { seenMediaKeys.add(it.mediaKey) }
-        val selected = freshItems.filter { selection.accepts(it.kind) }
-        val hasNewContent = newTweets.isNotEmpty() || freshItems.isNotEmpty()
+        // Only selected kinds enter the dedup set, so seenItemCount tracks
+        // exactly what this run will download.
+        val selected = parsed.items
+            .filter { selection.accepts(it.kind) }
+            .filter { seenMediaKeys.add(it.mediaKey) }
+        val hasNewContent = newTweets.isNotEmpty() || selected.isNotEmpty()
         if (hasNewContent) {
             idleScrolls = 0
         }

@@ -45,8 +45,8 @@ object XResponseParser {
             if (!author.handle.equals(targetHandle, ignoreCase = true)) continue
             if (legacy.isRetweet()) continue
 
-            val media = legacy.arr("extended_entities")?.arr("media")
-                ?: legacy.arr("entities")?.arr("media")
+            val media = legacy.obj("extended_entities")?.arr("media")
+                ?: legacy.obj("entities")?.arr("media")
                 ?: continue
             val createdAt = epochSeconds(tweetId, legacy.str("created_at"))
             media.forEachIndexed { index, element ->
